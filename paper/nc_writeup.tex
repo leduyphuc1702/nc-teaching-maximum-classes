@@ -1,0 +1,474 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{question}{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\NCTD}{\mathrm{NCTD}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cB}{\mathcal{B}}
+
+\title{On the size of NC-maximum classes}
+\author{Le Duy Phuc \and Hans Ulrich Simon}
+\date{Working draft, \today}
+
+\emergencystretch=2em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $M(n,d)$ be the largest size of a concept class over an $n$-element domain with no-clash teaching dimension at
+most $d$, and let $T(n,d)=M(n,d)/\binom nd$. We show that $T(n,d)$ is non-increasing in $n$, so that
+$T(d)=\lim_n T(n,d)$ exists, and that $T(d)=d!\,\sup_\cC\lambda(\cC)$, where $\lambda$ is the Lagrangian of the
+hypergraph of teaching sets. Combined with the gluing inequality $M(n,d)\ge M(n-1,d)+M(n-1,d-1)$ this gives
+$T(n,d)\ge T(n-1,d-1)$, $T(n,d)\ge T(n,d-1)$ and $T(d-1)\le T(d)\le 2\,T(d-1)$. Consequences:
+$M(n,d)\le \frac{4^d}{\binom{2d}{d}}\binom nd\le 2\sqrt d\binom nd$ for $n\ge 2d$, an improvement by a factor
+exponential in $d$ over the previous bound; $M(6,2)=37$; $122/59\le T(2)\le 37/15$; and
+$M(n,d)\ge\frac{122}{59}\binom nd$ for all $n\ge d\ge2$, so the conjecture $M(n,d)\le(2+o(1))\binom nd$ fails for
+every $d\ge2$. Whether $T(d)$ is bounded remains open. We also prove a lower growth factor
+$M(n,d)\ge M(n-1,d)+\lceil d\,M(n-1,d)/(n-1)\rceil$ and tabulate the bounds for $d\le5$, $n\le12$. In a separate
+part we treat $n=2d+1=2^r-1$: $M(7,3)=112$, attained by the cube minus the Hamming code; the restriction bound
+$2^n\frac{n}{n+1}$ can only be attained by the complement of a perfect code; and the complement of the Hamming code
+attains it for $n=3,7$ but not for $n=15$ (a SAT refutation with a verified DRAT proof), nor do the complements of
+five non-linear Vasil'ev codes.
+\end{abstract}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Introduction}
+
+No-clash teaching was introduced by Kirkpatrick, Simon and Zilles~\cite{KSZ19}. A \emph{teacher} for a class
+$\cC\subseteq\{0,1\}^n$ is a map $T:\cC\to 2^{[n]}$; distinct $c,c'\in\cC$ \emph{clash} if they agree on
+$T(c)\cup T(c')$; $T$ is an \emph{NC-teacher} if there is no clash, and its order is $\max_c|T(c)|$. The no-clash
+teaching dimension $\NCTD(\cC)$ is the least order of an NC-teacher. Let
+\[
+  M(n,d)=\max\{|\cC|:\cC\subseteq\{0,1\}^n,\ \NCTD(\cC)\le d\},\qquad T(n,d)=M(n,d)\Big/\binom nd .
+\]
+Known results: $M(n,d)\le 2^d\binom nd$ \cite[Theorem~17]{S23} (from \cite{KSZ19});
+$\NCTD(\{0,1\}^m)=\lceil m/2\rceil$ \cite{KSZ19}, so $M(n,d)=2^n$ for $n\le 2d$; $M(n,1)=2n$
+\cite[Theorem~19]{S23}; for $d\ge 2$,
+\[
+  M(n,d)\le\Big(2\sqrt{\tfrac{2}{d+1}}-\tfrac{2}{d+1}\Big)2^d\binom nd \quad\text{\cite[Theorem~20]{S23}},
+  \qquad M(n,2)\le\frac{(5n-4)n}{3}\quad\text{\cite[Theorem~21]{S23}},
+\]
+and $M(n,d)\ge 2\binom nd$ (Simon). Determining $M(n,d)$ is Open Problem~2 of~\cite{S23}; $M(5,2)=25$ was shown
+in~\cite{LDP26} by SAT solving with DRAT certificates.
+
+\paragraph{Results.} Section~\ref{sec:restriction}: $T(n,d)$ is non-increasing in $n$; hence $T(d)$ exists,
+$M(6,2)=37$, and $T(d)\le 4^d/\binom{2d}{d}\sim\sqrt{\pi d}$. Section~\ref{sec:blowup}: $T(d)=d!\sup\lambda$;
+$T(2)\ge 122/59>2$. Section~\ref{sec:mono}: gluing; rows, diagonals and the sequence $T(d)$ are monotone, so
+$T(d)\ge122/59$ for all $d\ge2$. Section~\ref{sec:growth}: one-step growth and neighbouring columns.
+Section~\ref{sec:table}: the table. Section~\ref{sec:open} lists open questions. Section~\ref{sec:hamming}, which
+depends only on Lemma~\ref{lem:restriction}, treats $n=2d+1$: $M(7,3)=112$, the extremal classes, and the case
+$n=15$, $d=7$.
+
+Throughout we use the standard normalisation: enlarging teaching sets never creates a clash, so for $n\ge d$ we
+may assume $|T(c)|=d$ for all $c$ (\emph{padding}). Two concepts with the same teaching set differ on it.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Restriction: upper bounds}\label{sec:restriction}
+
+\begin{lemma}[restriction]\label{lem:restriction}
+For $n>d\ge1$, $(n-d)\,M(n,d)\le n\,M(n-1,d)$; equivalently $T(n,d)\le T(n-1,d)$.
+\end{lemma}
+\begin{proof}
+Let $\cC$ have a padded NC-teacher $T$ of order $d$. For a point $i$ let $\cC_i=\{c: i\notin T(c)\}$. Two distinct
+concepts of $\cC_i$ disagree on $T(c)\cup T(c')\subseteq[n]\setminus\{i\}$, so deleting coordinate $i$ is injective on
+$\cC_i$ and keeps $T$ an NC-teacher; hence $|\cC_i|\le M(n-1,d)$. Every concept lies in exactly $n-d$ of the sets
+$\cC_i$, so $(n-d)|\cC|=\sum_i|\cC_i|\le n\,M(n-1,d)$. Finally $\binom nd\big/\binom{n-1}{d}=n/(n-d)$.
+\end{proof}
+
+Iterating, $T(n,d)\le T(m,d)$ for $d\le m\le n$; directly, $|\cC|\binom{n-d}{m-d}=\sum_{|X|=m}|\{c:T(c)\subseteq
+X\}|\le\binom nm M(m,d)$.
+
+\begin{corollary}\label{cor:restriction}
+\begin{enumerate}
+\item $T(d)=\lim_{n\to\infty}T(n,d)=\inf_n T(n,d)$ exists.
+\item For $n\ge 2d$: $M(n,d)\le\frac{4^d}{\binom{2d}{d}}\binom nd\le2\sqrt d\binom nd$, and
+      $\frac{4^d}{\binom{2d}{d}}=(1+o(1))\sqrt{\pi d}$.
+\item $M(2d+1,d)\le\frac{2d+1}{d+1}4^d$ (attained for $d=1,3$; see Theorem~\ref{thm:perfect}).
+\item $M(6,2)=37$, and $M(n,2)\le\frac{37}{30}n(n-1)$ for $n\ge 6$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(2) Take $m=2d$ and $M(2d,d)=4^d$ \cite{KSZ19}; $\binom{2d}{d}\ge 4^d/(2\sqrt d)$ is standard, and the asymptotics
+is Stirling's formula. (3) Lemma~\ref{lem:restriction} with $n=2d+1$. (4) $M(6,2)\le\lfloor 6\cdot25/4\rfloor=37$ from
+$M(5,2)=25$~\cite{LDP26}, and a class of size $37$ over $[6]$ with an NC-teacher of order $2$ exists (data).
+\end{proof}
+
+\begin{remark}
+Theorem~20 of~\cite{S23} has the constant $\big(2\sqrt{2/(d+1)}-2/(d+1)\big)2^d\approx 2^{d+3/2}/\sqrt d$ in front of
+$\binom nd$. Part~(2) replaces it by $\approx\sqrt{\pi d}$. Together with $M(n,d)\ge2\binom nd$ this gives
+$2\le T(d)\le 4^d/\binom{2d}{d}$, so $T(d)$ is known up to a factor of order $\sqrt d$.
+\end{remark}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Blow-up: lower bounds and the Lagrangian}\label{sec:blowup}
+
+For an order-1 building block we use Simon's classes $C'[G]$~\cite[Theorem~18]{S23}: on a block $B$ of $k$ points,
+for each $a\in B$ two complementary concepts $D_a^0,D_a^1$ with $D_a^x(a)=x$, taught by $\{a\}$.
+
+\begin{lemma}[blow-up]\label{lem:blowup}
+Let $\cC$ over $[m]$ have a padded NC-teacher $T$ of order $d$, and let $k_1,\dots,k_m\ge0$. Then
+\[
+  M(k_1+\dots+k_m,\,d)\ \ge\ \sum_{c\in\cC}\ \prod_{i\in T(c)}k_i .
+\]
+\end{lemma}
+\begin{proof}
+Replace point $i$ by a block $B_i$ of $k_i$ points carrying $C'[G_i]$ for a tournament $G_i$. For $c\in\cC$ and a
+choice $a_i\in B_i$ ($i\in T(c)$) let $\hat c$ be $D^{c(i)}_{a_i}$ on $B_i$ for $i\in T(c)$ and the constant $c(l)$ on
+$B_l$ for $l\notin T(c)$; teach $\hat c$ by $\{a_i:i\in T(c)\}$. Two copies of the same $c$ have $a_i\neq a_i'$ for some
+$i$, and $D^{c(i)}_{a_i},D^{c(i)}_{a'_i}$ disagree on $\{a_i,a'_i\}$ (Theorem~18 of~\cite{S23}). If $c\neq c'$,
+they disagree at some $p\in T(c)\cup T(c')$, say $p\in T(c)$. If $p\in T(c')$ too, the block concepts on $B_p$
+disagree on $\{a_p,a'_p\}$ (they are complementary if $a_p=a'_p$). If $p\notin T(c')$, then $\hat c'$ is the
+constant $c'(p)$ on $B_p$ while $\hat c(a_p)=c(p)$.
+\end{proof}
+
+For a padded NC-teacher $T$ of $\cC$ over $[m]$ let
+$\lambda(\cC,T)=\max_{x\in\Delta_m}\sum_{c\in\cC}\prod_{i\in T(c)}x_i$ (the Lagrangian of the multi-hypergraph of
+teaching sets), and $\lambda_d=\sup\lambda(\cC,T)$ over all $m$, $\cC$ and order-$d$ teachers.
+
+\begin{theorem}\label{thm:lagrangian}
+$\displaystyle\lim_{n\to\infty}\frac{M(n,d)}{n^d}=\lambda_d$, i.e.\ $T(d)=d!\,\lambda_d$.
+\end{theorem}
+\begin{proof}
+$\lambda(\cC,T)\ge|\cC|/m^d$ (uniform $x$), so $M(m,d)/m^d\le\lambda_d$ for all $m$. Conversely, for $x\in\Delta_m$ and
+$k_i=\lfloor x_iN\rfloor$, Lemma~\ref{lem:blowup} gives $M(N,d)\ge M(\sum k_i,d)\ge N^d\sum_c\prod_{T(c)}x_i-O(N^{d-1})$.
+The limit exists by Corollary~\ref{cor:restriction}.
+\end{proof}
+
+\begin{corollary}\label{cor:d2}
+$\frac{122}{59}\le T(2)\le\frac{37}{15}$, i.e.\ $\frac{61}{59}\le\lim M(n,2)/n^2\le\frac{37}{30}$. In particular
+$M(n,2)\ge T(2)\binom n2>2.06\binom n2$ for every $n\ge2$, and the conjecture $M(n,d)\le(2+o(1))\binom nd$ fails for
+$d=2$ (for all $d\ge2$ by Corollary~\ref{cor:alld}).
+\end{corollary}
+\begin{proof}
+The class of size $37$ over $[6]$ has Lagrangian $61/59$, attained at $x=(12,12,10,9,7,9)/59$; with these block
+sizes Lemma~\ref{lem:blowup} gives $M(59,2)\ge3599>59^2$. The upper bound is Corollary~\ref{cor:restriction}(4).
+\end{proof}
+
+By Theorem~\ref{thm:lagrangian}, $T(d)>2$ means that $\lambda(\cC,T)>2/d!$ for some class of order $d$.
+Corollary~\ref{cor:alld} below shows that such classes exist for every $d\ge2$; for $d=3$ the class of size
+$112$ gives only $112/343<1/3$, but iterated gluing gives an explicit one (Proposition~\ref{prop:explicit}).
+
+\begin{lemma}[products]\label{lem:product}
+$M(n_1+n_2,d_1+d_2)\ge M(n_1,d_1)\,M(n_2,d_2)$.
+\end{lemma}
+\begin{proof}
+Teach $(c_1,c_2)$ by $T_1(c_1)\cup T_2(c_2)$; two distinct pairs differ in a component, and that component's
+teaching sets already separate them.
+\end{proof}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Gluing and monotonicity}\label{sec:mono}
+
+\begin{lemma}[gluing; Simon]\label{lem:glue}
+For $n>d\ge1$: $M(n,d)\ge M(n-1,d)+M(n-1,d-1)$.
+\end{lemma}
+\begin{proof}
+Let $\cB$ over $[n-1]$ have an NC-teacher $T_B$ of order $d$, and $\cC'$ over $[n-1]$ an NC-teacher $T_C$ of order
+$d-1$. Take $\{(b,0):b\in\cB\}\cup\{(c,1):c\in\cC'\}\subseteq\{0,1\}^n$, taught by $T_B(b)$ and $T_C(c)\cup\{n\}$
+respectively. There is no clash inside either half, and two concepts from different halves disagree at $n$, which lies in
+the union of their teaching sets.
+\end{proof}
+
+\begin{theorem}[monotonicity]\label{thm:mono}
+For $n>d\ge2$:
+\begin{enumerate}
+\item $d\,M(n,d)\ge n\,M(n-1,d-1)$, i.e.\ $T(n,d)\ge T(n-1,d-1)$ (diagonals);
+\item $T(n,d)\ge T(n,d-1)$ (rows);
+\item $T(d)\ge T(d-1)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Let $A=M(n,d)$, $B=M(n-1,d)$, $C=M(n-1,d-1)$. Lemma~\ref{lem:glue} gives $A\ge B+C$ and
+Lemma~\ref{lem:restriction} gives $B\ge\frac{n-d}{n}A$, so $\frac dn A\ge C$. Divide by
+$\binom nd=\frac nd\binom{n-1}{d-1}$. (2) By (1) and Lemma~\ref{lem:restriction} for order $d-1$,
+$T(n,d)\ge T(n-1,d-1)\ge T(n,d-1)$. (3) Let $n\to\infty$ in (1), using Corollary~\ref{cor:restriction}(1).
+\end{proof}
+
+\noindent Neither inequality alone suffices: Lemma~\ref{lem:glue} gives only $T(n,d)\ge\frac{n-d}{n}T(n-1,d)
++\frac dn T(n-1,d-1)$, and the restriction bound is what turns the first term into $T(n,d)$ itself.
+
+\begin{corollary}\label{cor:alld}
+For all $n\ge d\ge2$, $M(n,d)\ge T(d)\binom nd\ge\frac{122}{59}\binom nd$. In particular the conjecture
+$M(n,d)\le(2+o(1))\binom nd$ fails for every $d\ge2$.
+\end{corollary}
+\begin{proof}
+$T(n,d)\ge\inf_m T(m,d)=T(d)\ge T(2)\ge122/59$ by Corollary~\ref{cor:restriction}(1), Theorem~\ref{thm:mono}(3) and
+Corollary~\ref{cor:d2}.
+\end{proof}
+
+The proof of Theorem~\ref{thm:mono} uses the optimal classes, but iterating Lemma~\ref{lem:glue} gives explicit
+witnesses. Order points $1,\dots,n$, give each point a label in the six blocks of the class of size $37$ over $[6]$,
+and for every point $p$ glue in the blow-up of that class on the points before $p$ (Lemma~\ref{lem:blowup}),
+extended by $1$ at $p$ and $0$ after $p$, with $p$ added to the teaching sets. Concepts of levels $p<q$ disagree at
+$q$, which lies in the teaching set of the level-$q$ concept. The Lagrangian of this class tends to
+$\lambda_2/3=61/177>1/3$ as $n\to\infty$.
+
+\begin{proposition}\label{prop:explicit}
+For $n=44$ (labels assigned greedily in the proportions $12:12:10:9:7:9$) this class has $28326$ concepts, an
+NC-teacher of order $3$, and Lagrangian at least $0.33352>1/3$. Hence it gives an explicit proof that
+$T(3)>2$.
+\end{proposition}
+\noindent The no-clash property was checked for all pairs, and the value of the Lagrangian at a rational point
+$x\in\Delta_{44}$ was evaluated exactly; $n=44$ is the least $n$ for which the maximiser we used exceeds $1/3$.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Growth and neighbouring columns}\label{sec:growth}
+
+\begin{lemma}[one-step growth]\label{lem:growth}
+For $n>d\ge1$: $M(n,d)\ge M(n-1,d)+\big\lceil d\,M(n-1,d)/(n-1)\big\rceil$.
+\end{lemma}
+\begin{proof}
+An optimal padded class on $n-1$ points has $d\,M(n-1,d)$ point incidences, so some point $p$ lies in at least
+$\lceil d\,M(n-1,d)/(n-1)\rceil$ teaching sets. Apply Lemma~\ref{lem:blowup} with $k_p=2$ and $k_i=1$ otherwise.
+\end{proof}
+
+Ignoring rounding the factor is $1+\frac d{n-1}=\binom{n+d-1}{d}\big/\binom{n+d-2}{d}$, against the upper factor
+$\frac n{n-d}$ of Lemma~\ref{lem:restriction}; the gap is $\frac{d(d-1)}{(n-1)(n-d)}$, and the two coincide for
+$d=1$. Equivalently:
+
+\begin{corollary}
+$M(n,d)/\binom{n+d-1}{d}$ is non-decreasing and $M(n,d)/\binom nd$ is non-increasing in $n$; both tend to $T(d)$.
+Hence $M(m,d)/\binom{m+d-1}{d}\le T(d)\le T(m,d)$ for every $m\ge d$.
+\end{corollary}
+
+\begin{lemma}[neighbouring columns]\label{lem:column}
+For $1\le d\le n$: $d\,M(n,d)\le 2n\,M(n-1,d-1)$, i.e.\ $T(n,d)\le 2\,T(n-1,d-1)$.
+\end{lemma}
+\begin{proof}
+Fix a point $p$ and $x\in\{0,1\}$. The concepts with $p\in T(c)$ and $c(p)=x$ agree at $p$, so any two of them
+disagree on $(T(c)\cup T(c'))\setminus\{p\}$; deleting $p$ and using the teaching sets $T(c)\setminus\{p\}$ gives an NC
+class of order $d-1$ over $n-1$ points. So at most $2M(n-1,d-1)$ teaching sets contain $p$; sum over $p$.
+\end{proof}
+
+With Theorem~\ref{thm:mono} this gives, for $n>d+1\ge2$,
+\[
+  T(n-1,d)\ \le\ T(n,d+1)\ \le\ 2\,T(n-1,d),\qquad T(d)\ \le\ T(d+1)\ \le\ 2\,T(d).
+\]
+
+
+% ---------------------------------------------------------------------------------------------------------
+\section{The table}\label{sec:table}
+
+Table~\ref{tab:bounds} lists the bounds for $d\le 5$, $n\le12$. Upper bounds are restriction
+(Lemma~\ref{lem:restriction}) from the exact values; Lemma~\ref{lem:column} is never sharper here. Lower bounds
+are the best of integer blow-ups of the classes of size $37$ ($d=2$) and $112$ ($d=3$), Lemma~\ref{lem:growth},
+products (Lemma~\ref{lem:product}) and gluing (Lemma~\ref{lem:glue}); gluing gives the entries $162$, $227$, $675$,
+$987$ and $1403$. All blow-up, product and glued classes were built explicitly and checked against the
+definition.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{r@{\quad}cccc}
+\toprule
+$n$ & $d=2$ & $d=3$ & $d=4$ & $d=5$\\
+\midrule
+5  & $25$ & $32$ & $32$ & $32$ \\
+6  & $37$ & $64$ & $64$ & $64$ \\
+7  & $[50,51]$ & $112$ & $128$ & $128$ \\
+8  & $[65,68]$ & $[162,179]$ & $256$ & $256$ \\
+9  & $[83,87]$ & $[227,268]$ & $[448,460]$ & $512$ \\
+10 & $[103,108]$ & $[312,382]$ & $[675,766]$ & $1024$ \\
+11 & $[124,132]$ & $[416,525]$ & $[987,1203]$ & $[1792,1877]$ \\
+12 & $[148,158]$ & $[544,700]$ & $[1403,1804]$ & $[2800,3217]$ \\
+\bottomrule
+\end{tabular}
+\caption{Bounds on $M(n,d)$. Single numbers are exact.}
+\label{tab:bounds}
+\end{table}
+
+By Theorem~\ref{thm:mono} the $T$-values increase along every row and every diagonal of the table, and
+decrease down every column (Lemma~\ref{lem:restriction}).
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Open questions}\label{sec:open}
+
+\begin{enumerate}
+\item Is $T(d)$ bounded? We know $\frac{122}{59}\le T(2)\le T(d)\le\frac{4^d}{\binom{2d}{d}}\sim\sqrt{\pi d}$ and
+      $T(d+1)\le 2T(d)$. Is $T(d+1)>T(d)$?
+\item Exact values: $M(7,2)\in\{50,51\}$; $M(8,3)\in[162,179]$. A class of size $171$ over $[8]$ invariant under a
+      group of translations of dimension $3$ does not exist for $65$ of the $77$ such groups (up to equivalence);
+      for dimension $2$ only $6$ of $32$ are excluded, and no symmetric class of size $171$ was found.
+\item Is $M(15,7)=30720$, i.e.\ does the complement of some non-linear perfect code of length $15$ have NC-dimension
+      $7$ (Section~\ref{sec:hamming})? More generally, for which $r$ is $M(2^r-1,2^{r-1}-1)=2^n\frac n{n+1}$?
+\end{enumerate}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Perfect codes and the case $n=2d+1$}\label{sec:hamming}
+
+This part is independent of Sections~\ref{sec:blowup}--\ref{sec:table}; it uses only Lemma~\ref{lem:restriction}.
+
+\subsection{$M(7,3)=112$}
+Let $H_7$ be the $[7,4]$ Hamming code. The class $\{0,1\}^7\setminus H_7$, the union of the seven non-zero cosets
+$e_i+H_7$, has an NC-teacher of order $3$, found by SAT search among circulant classes and checked from the
+definition. Only $14$ triples are used, each for all $8$ patterns: the $7$ lines of the Fano plane of $H_7$ (each
+teaching $2$ concepts from every coset whose leader is off the line) and the $7$ lines of the mirror Fano plane
+(each teaching the $8$ concepts of one coset). Since Corollary~\ref{cor:restriction}(3) gives $M(7,3)\le 112$:
+
+\begin{proposition}
+$M(7,3)=112$, and $T(5,3)=T(6,3)=T(7,3)=16/5$. The Lagrangian of this class is $112/343<1/3$.
+\end{proposition}
+
+Likewise $M(3,1)=6=|\{0,1\}^3\setminus H_3|$ with $H_3=\{000,111\}$.
+
+\subsection{Classes attaining the bound at $n=2d+1$}
+The bound $\frac{2d+1}{d+1}4^d=2^n\frac{n}{n+1}$ ($n=2d+1$) is an integer only if $n=2^r-1$, and then it equals
+$|\{0,1\}^n\setminus H_n|$ for the Hamming code $H_n$.
+
+\begin{theorem}\label{thm:perfect}
+Let $n=2^r-1=2d+1$ and let $\cC$, $|\cC|=2^n\frac n{n+1}$, have a padded NC-teacher $T$ of order $d$. Then:
+\begin{enumerate}
+\item $i\notin T(c)$ whenever $c+e_i\notin\cC$, and on the subgraph of the cube induced by $\cC$ every edge
+      $\{c,c+e_i\}$ has exactly one endpoint whose teaching set contains $i$; thus $T(c)$ is the out-neighbourhood of
+      $c$ under an orientation of this subgraph;
+\item the set $P=\{0,1\}^n\setminus\cC$ of non-concepts is a perfect $1$-error-correcting code.
+\end{enumerate}
+Consequently $M(n,d)=2^n\frac n{n+1}$ if and only if $\NCTD(\{0,1\}^n\setminus P)\le d$ for some perfect code $P$
+of length $n$.
+\end{theorem}
+\begin{proof}
+(1) Equality holds in Lemma~\ref{lem:restriction} with $M(n-1,d)=2^{n-1}$, so for each $i$ the concepts with
+$i\notin T(c)$ restrict bijectively onto $\{0,1\}^{[n]\setminus\{i\}}$. Hence among the two endpoints of an edge in
+direction $i$ exactly one is a concept omitting $i$: they are not both non-concepts (so $P$ is independent), if
+one is a non-concept the other omits $i$, and if both are concepts exactly one omits $i$.
+
+(2) Suppose a concept $c$ has two non-concept neighbours $c+e_i$ and $c+e_j$. The word $c'=c+e_i+e_j$ is adjacent
+to $c+e_i$, so it is not in the independent set $P$; it is a concept whose neighbours in directions $j$ and $i$ are
+non-concepts. By (1), $i,j\notin T(c)\cup T(c')$; but $c$ and $c'$ differ exactly on $\{i,j\}$, so they clash.
+Hence every concept has at most one neighbour in $P$. Every word of $P$ has $n$ neighbours, all concepts, so the
+number of edges between $\cC$ and $P$ is $n|P|=n\frac{2^n}{n+1}=|\cC|$. So every concept has exactly one neighbour
+in $P$, i.e.\ the balls of radius $1$ around $P$ partition the cube.
+\end{proof}
+
+For $r=2,3$ all perfect codes are Hamming codes (up to equivalence), in accordance with the extremal classes of
+size $6$ and $112$. For $\cC=\{0,1\}^n\setminus P$ with $P$ perfect, every concept $c$ has exactly one codeword
+neighbour. Call a \emph{hexagon} the six concepts of a $3$-cube spanned by two codewords at distance $3$.
+
+\begin{proposition}[hexagon reduction]\label{prop:hexagon}
+Let $P$ be a perfect code of length $n=2d+1$ and $\cC=\{0,1\}^n\setminus P$.
+\begin{enumerate}
+\item Every edge between two concepts lies in exactly one hexagon.
+\item Under an NC-teacher of order $d$, every hexagon is a directed $6$-cycle.
+\end{enumerate}
+So NC-teachers of order $d$ for $\cC$ correspond to choices of one of two directions for each of the
+$|P|\,n(n-1)/12$ hexagons such that the induced teacher has no clash; every such choice gives out-degree $d$.
+\end{proposition}
+\begin{proof}
+(1) Let $v+e_j$ and $v+e_i+e_m$ be the codeword neighbours of $v$ and $v+e_i$. They are at distance $3$, and the
+$3$-cube between them contains the edge; it contains no other codeword, since its other vertices are within
+distance $1$ of these two. Any hexagon containing the edge contains these two codewords, so it is unique.
+(2) Write the hexagon as $h+a\to h+ab\to h+b\to h+bc\to h+c\to h+ac\to h+a$ ($h$ and $h+abc$ the codewords,
+$h+a$ short for $h+e_a$ etc.). The concepts $h+a$ and $h+b$ differ exactly on $\{a,b\}$, and $a\notin T(h+a)$,
+$b\notin T(h+b)$ by Theorem~\ref{thm:perfect}(1); so they do not clash only if $b\in T(h+a)$ or $a\in T(h+b)$,
+i.e.\ only if $h+ab$ has an in-edge in the hexagon. The same holds for every vertex (the top vertices $h+ab$,
+$h+ac$ differ on $\{b,c\}$, and so on). Six edges and in-degree at least one at all six vertices force a directed
+cycle. Each concept lies in $d$ hexagons and has one out-edge in each.
+\end{proof}
+
+For $n=7$ the class of size $112$ realises this: all $56$ hexagons are directed $6$-cycles. For $n=15$ there are
+$35840$ hexagons, and the existence of a teacher is a SAT problem in $35840$ variables, with one clause for each
+pair of concepts at distance at most $d+1=8$ (pairs at larger distance cannot clash).
+
+\begin{theorem}\label{thm:m157}
+$\{0,1\}^{15}\setminus H_{15}$ has no NC-teacher of order $7$. Hence the restriction bound $M(15,7)\le 30720$ is
+attained only if the complement of a non-linear perfect code of length $15$ has an NC-teacher of order $7$.
+\end{theorem}
+\begin{proof}[Computer proof]
+The CNF of Proposition~\ref{prop:hexagon} for $P=H_{15}$ (no symmetry assumed) has $35840$ variables and
+$29{,}921{,}280$ distinct clauses. CaDiCaL refutes it in $1602$\,s, and the DRAT proof is verified by
+\texttt{drat-trim}. The second statement is Theorem~\ref{thm:perfect}.
+\end{proof}
+
+\paragraph{Checks.} The encoding was validated in both directions. For $n=7$, $d=3$ the same construction is
+satisfiable, and the decoded teacher is a valid NC-teacher of order $3$ for the $112$-class (checked from the
+definition). For $n=15$, the clauses of a separately written generator restricted to the ball of radius $3$
+around $0$ ($50{,}820$ clauses) all occur in the full CNF. The symmetric instances below, which are weaker
+statements, are refuted much faster and reproduce an earlier result of Le Duy Phuc.
+
+\paragraph{Symmetric teachers.} If $T(c+g)=T(c)$ for all $g$ in a group $G\le H_n$ of translations, then $c$ and
+$c+g$ share their teaching set and must differ on it; so $G$ acts injectively on every $T(c)$, and $\dim G\le d$.
+(For $n=15$ and an omitted set $O=[n]\setminus T(c)$ of size $8$, the code $H_{15}$ has exactly $16$ words supported
+in $O$: its dual, the simplex code, has all weights $8$, so $H_{15}$ is an orthogonal array of strength $7$ and
+projects onto every $7$ coordinates. A $G$-invariant teacher needs $G$ to meet each of these $4$-dimensional
+subspaces trivially. In general $H_n$ has $2^{2^{r-1}-r}$ words inside every $(d+1)$-set.) A $G$-invariant teacher
+has one bit per $G$-orbit of hexagons. For $G$ the $[15,7,5]$ BCH code (inside $H_{15}$ in the cyclic
+representation) there are $280$ orbits. Le Duy Phuc first showed that no $G$-invariant NC-teacher exists ($280$
+variables, $224{,}400$ clauses, $4$ branches by the orbits of the $64$ omission patterns at one label, refutations
+checked by a standalone verifier). With the encoding above, for the chain $G_1\subset\dots\subset G_7$ spanned by
+the first $1,\dots,7$ rows of the reduced generator matrix of the BCH code ($G_1$ is generated by one word of
+weight $5$), all instances are refuted with verified DRAT proofs:
+
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$\dim G$ & variables & clauses & CaDiCaL time\\
+\midrule
+7 & 280 & 230{,}640 & 0.3\,s\\
+6 & 560 & 463{,}488 & 0.5\,s\\
+5 & 1{,}120 & 930{,}432 & 0.9\,s\\
+4 & 2{,}240 & 1{,}865{,}536 & 1.4\,s\\
+3 & 4{,}480 & 3{,}733{,}888 & 3.1\,s\\
+2 & 8{,}960 & 7{,}476{,}736 & 4.9\,s\\
+1 & 17{,}920 & 14{,}963{,}200 & 7.8\,s\\
+0 & 35{,}840 & 29{,}921{,}280 & 1602\,s\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The last row is Theorem~\ref{thm:m157}. The jump from $8$\,s to $27$ minutes suggests that symmetry makes
+the obstruction much easier to find, not that it changes the answer.
+
+\paragraph{Non-linear perfect codes.} The hexagon reduction holds for every perfect code, so the same method
+applies to Vasil'ev codes $V_f=\{(u,\,u+v,\,|u|+f(v)) : u\in\F_2^7,\ v\in H_7\}$ with $f:H_7\to\F_2$. For the
+non-linear choices below, $\{0,1\}^{15}\setminus V_f$ has no NC-teacher of order $7$ either (CaDiCaL, DRAT proofs
+verified by \texttt{drat-trim}). Rank and kernel dimension are invariants, so the first three rows are pairwise
+inequivalent; the four random choices share rank $12$ and kernel dimension $7$ and may be equivalent to each other:
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+$f$ & rank & kernel & clauses & time\\
+\midrule
+$0$ (Hamming) & 11 & 11 & 29{,}921{,}280 & 1602\,s\\
+$v_1v_2$ (first two bits of $v$) & 12 & 9 & 28{,}708{,}864 & 494\,s\\
+random, seed 1 & 12 & 7 & 28{,}655{,}616 & 523\,s\\
+random, seed 2 & 12 & 7 & 28{,}561{,}408 & 457\,s\\
+random, seed 3 & 12 & 7 & 28{,}655{,}616 & 744\,s\\
+random, seed 4 & 12 & 7 & 28{,}655{,}616 & 416\,s\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent There are $5983$ inequivalent perfect codes of length $15$~\cite{OP09}, so a complete search is out of
+reach with this method on one machine; at about ten minutes per code it would take roughly six weeks of CPU time.
+The codes of~\cite{OP09} are in the source of its arXiv version; our encoder reads them, all $5983$ are checked to
+be perfect (they fall into $21$ classes by rank and kernel dimension), and for the Hamming code (number $669$ in
+that list) it gives an instance with the same number of clauses ($29{,}921{,}280$) as in Theorem~\ref{thm:m157}.
+
+\paragraph{Data and computing.} All classes, checkers and encoders are at
+\url{https://github.com/leduyphuc1702/nc-teaching-maximum-classes} (see its \texttt{README}); the DRAT proofs (several
+gigabytes) are not included and are regenerated by the scripts. All computations ran on one laptop (Apple M4,
+10 cores, 16\,GB of memory). This limits what we could do: a refutation for one perfect code of length $15$ needs
+about $7$\,GB and $7$--$27$ minutes, so only one runs at a time, and all codes of the classification would take about six
+weeks; for $M(7,2)$ none of four sample cubes (of $204$) was decided within one hour each.
+
+\begin{thebibliography}{9}
+\bibitem{KSZ19} D.~Kirkpatrick, H.~U.~Simon, S.~Zilles. Optimal collusion-free teaching. \emph{ALT} 2019,
+PMLR 98:506--528.
+\bibitem{LDP26} Le Duy Phuc. The largest concept class of no-clash teaching dimension~2 on five points has 25
+concepts. Zenodo, 2026. doi:10.5281/zenodo.24553561.
+\bibitem{OP09} P.~R.~J.~\"Osterg\aa rd, O.~Pottonen. The perfect binary one-error-correcting codes of length 15:
+Part I---Classification. \emph{IEEE Trans.\ Inform.\ Theory} 55(10):4657--4660, 2009.
+\bibitem{S23} H.~U.~Simon. Tournaments, Johnson graphs and NC-teaching. \emph{ALT} 2023, PMLR 201:1411--1428.
+(Theorem numbers refer to the PMLR version; in arXiv:2205.02792 the numbering differs.)
+\end{thebibliography}
+\end{document}

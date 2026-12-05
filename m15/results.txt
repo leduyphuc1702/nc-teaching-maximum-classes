@@ -1,0 +1,14 @@
+k=7 seed=0: s UNSATISFIABLE real 0.26 drat: s VERIFIED
+k=6 seed=0: s UNSATISFIABLE real 0.52 drat: s VERIFIED
+k=6 seed=1: s UNSATISFIABLE real 0.63 drat: s VERIFIED
+k=6 seed=2: s UNSATISFIABLE real 0.40 drat: s VERIFIED
+k=6 seed=3: s UNSATISFIABLE real 0.65 drat: s VERIFIED
+k=5 seed=0: s UNSATISFIABLE real 0.86 drat: s VERIFIED
+k=5 seed=1: s UNSATISFIABLE real 0.91 drat: s VERIFIED
+k=5 seed=2: s UNSATISFIABLE real 0.92 drat: s VERIFIED
+k=4 seed=0: s UNSATISFIABLE real 1.44 drat: s VERIFIED
+k=4 seed=1: s UNSATISFIABLE real 1.40 drat: s VERIFIED
+k=3 seed=0: s UNSATISFIABLE real 3.05 drat: s VERIFIED
+k=2 seed=0: 8960 vars 7476736 clauses: s UNSATISFIABLE 4.87s rss 2176MB drat: s VERIFIED
+k=1 seed=0: 17920 vars 14963200 clauses: s UNSATISFIABLE 7.79s rss 3062MB drat: s VERIFIED
+k=0 seed=0: 35840 vars 29921280 clauses: s UNSATISFIABLE 1602.17s rss 7309MB drat: s VERIFIED

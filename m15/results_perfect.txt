@@ -1,0 +1,7 @@
+f=lin: 29921280 clauses (count only)
+f=and: 35840 vars 28708864 clauses: s UNSATISFIABLE 493.97s rss 6510MB drat: s VERIFIED
+f=rand1: 35840 vars 28655616 clauses: s UNSATISFIABLE 523.32s rss 6396MB drat: s VERIFIED
+f=rand2: 35840 vars 28561408 clauses: s UNSATISFIABLE 457.21s rss 6568MB drat: s VERIFIED
+f=rand3: 35840 vars 28655616 clauses: s UNSATISFIABLE 743.52s rss 6736MB drat: s VERIFIED
+f=rand4: 35840 vars 28655616 clauses: s UNSATISFIABLE 416.20s rss 6697MB drat: s VERIFIED
+f=op669: 29921280 clauses (count only)

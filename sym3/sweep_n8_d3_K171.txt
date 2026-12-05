@@ -1,0 +1,109 @@
+n8_d3_K171_V0-0-0-0-0-1-2-4: dimV=3 cosets=32 sets=1 vars=32 clauses=3488 -> UNSAT
+n8_d3_K171_V0-0-0-0-1-1-2-4: dimV=3 cosets=32 sets=2 vars=64 clauses=10092 -> UNSAT
+n8_d3_K171_V0-0-0-0-1-2-3-4: dimV=3 cosets=32 sets=3 vars=96 clauses=17208 -> UNSAT
+n8_d3_K171_V0-0-0-0-1-2-4-7: dimV=3 cosets=32 sets=4 vars=128 clauses=24836 -> UNSAT
+n8_d3_K171_V0-0-0-1-1-1-2-4: dimV=3 cosets=32 sets=3 vars=96 clauses=17628 -> UNSAT
+n8_d3_K171_V0-0-0-1-1-2-2-4: dimV=3 cosets=32 sets=4 vars=128 clauses=24744 -> UNSAT
+n8_d3_K171_V0-0-0-1-1-2-3-4: dimV=3 cosets=32 sets=5 vars=160 clauses=33304 -> UNSAT
+n8_d3_K171_V0-0-0-1-1-2-4-6: dimV=3 cosets=32 sets=6 vars=192 clauses=40932 -> UNSAT
+n8_d3_K171_V0-0-0-1-1-2-4-7: dimV=3 cosets=32 sets=7 vars=224 clauses=50516 -> UNSAT
+n8_d3_K171_V0-0-0-1-2-3-4-5: dimV=3 cosets=32 sets=8 vars=256 clauses=59588 -> UNSAT
+n8_d3_K171_V0-0-1-1-1-1-2-4: dimV=3 cosets=32 sets=4 vars=128 clauses=25676 -> UNSAT
+n8_d3_K171_V0-0-1-1-1-2-2-4: dimV=3 cosets=32 sets=6 vars=192 clauses=41352 -> UNSAT
+n8_d3_K171_V0-0-1-1-1-2-3-4: dimV=3 cosets=32 sets=7 vars=224 clauses=50936 -> UNSAT
+n8_d3_K171_V0-0-1-1-1-2-4-6: dimV=3 cosets=32 sets=9 vars=288 clauses=68148 -> UNSAT
+n8_d3_K171_V0-0-1-1-1-2-4-7: dimV=3 cosets=32 sets=10 vars=320 clauses=79268 -> UNSAT
+n8_d3_K171_V0-0-1-1-2-2-3-4: dimV=3 cosets=32 sets=8 vars=256 clauses=60008 -> UNSAT
+n8_d3_K171_V0-0-1-1-2-2-4-4: dimV=3 cosets=32 sets=8 vars=256 clauses=57540 -> UNSAT
+n8_d3_K171_V0-0-1-1-2-2-4-5: dimV=3 cosets=32 sets=10 vars=320 clauses=77220 -> UNSAT
+n8_d3_K171_V0-0-1-1-2-2-4-7: dimV=3 cosets=32 sets=12 vars=384 clauses=98948 -> UNSAT
+n8_d3_K171_V0-0-1-1-2-3-4-5: dimV=3 cosets=32 sets=12 vars=384 clauses=98948 -> UNSAT
+n8_d3_K171_V0-0-1-1-2-3-4-6: dimV=3 cosets=32 sets=13 vars=416 clauses=109556 -> UNSAT
+n8_d3_K171_V0-0-1-2-3-4-5-6: dimV=3 cosets=32 sets=16 vars=512 clauses=143684 -> UNSAT
+n8_d3_K171_V0-1-1-1-1-1-2-4: dimV=3 cosets=32 sets=5 vars=160 clauses=34236 -> UNSAT
+n8_d3_K171_V0-1-1-1-1-2-2-4: dimV=3 cosets=32 sets=8 vars=256 clauses=59496 -> UNSAT
+n8_d3_K171_V0-1-1-1-1-2-3-4: dimV=3 cosets=32 sets=9 vars=288 clauses=70104 -> UNSAT
+n8_d3_K171_V0-1-1-1-1-2-4-6: dimV=3 cosets=32 sets=12 vars=384 clauses=98436 -> UNSAT
+n8_d3_K171_V0-1-1-1-1-2-4-7: dimV=3 cosets=32 sets=13 vars=416 clauses=111092 -> UNSAT
+n8_d3_K171_V0-1-1-1-2-2-2-4: dimV=3 cosets=32 sets=9 vars=288 clauses=68568 -> UNSAT
+n8_d3_K171_V0-1-1-1-2-2-3-4: dimV=3 cosets=32 sets=11 vars=352 clauses=89784 -> UNSAT
+n8_d3_K171_V0-1-1-1-2-2-4-4: dimV=3 cosets=32 sets=12 vars=384 clauses=95364 -> UNSAT
+n8_d3_K171_V0-1-1-1-2-2-4-5: dimV=3 cosets=32 sets=14 vars=448 clauses=118116 -> UNSAT
+n8_d3_K171_V0-1-1-1-2-2-4-6: dimV=3 cosets=32 sets=15 vars=480 clauses=128724 -> UNSAT
+n8_d3_K171_V0-1-1-1-2-2-4-7: dimV=3 cosets=32 sets=17 vars=544 clauses=154548 -> UNSAT
+n8_d3_K171_V0-1-1-1-2-3-4-5: dimV=3 cosets=32 sets=16 vars=512 clauses=142916 -> UNSAT
+n8_d3_K171_V0-1-1-1-2-3-4-6: dimV=3 cosets=32 sets=18 vars=576 clauses=166692 -> UNSAT
+n8_d3_K171_V0-1-1-2-2-3-3-4: dimV=3 cosets=32 sets=12 vars=384 clauses=100392 -> UNSAT
+n8_d3_K171_V0-1-1-2-2-3-4-4: dimV=3 cosets=32 sets=16 vars=512 clauses=139332 -> UNSAT
+n8_d3_K171_V0-1-1-2-2-3-4-5: dimV=3 cosets=32 sets=19 vars=608 clauses=177812 -> UNSAT
+n8_d3_K171_V0-1-1-2-2-3-4-7: dimV=3 cosets=32 sets=20 vars=640 clauses=190980 -> UNSAT
+n8_d3_K171_V0-1-1-2-2-4-4-7: dimV=3 cosets=32 sets=20 vars=640 clauses=189444 -> UNSAT
+n8_d3_K171_V0-1-1-2-2-4-5-6: dimV=3 cosets=32 sets=21 vars=672 clauses=202100 -> UNSAT
+n8_d3_K171_V0-1-1-2-3-4-5-6: dimV=3 cosets=32 sets=24 vars=768 clauses=243652 -> UNSAT
+n8_d3_K171_V0-1-2-3-4-5-6-7: dimV=3 cosets=32 sets=28 vars=896 clauses=301700 -> UNSAT
+n8_d3_K171_V1-1-1-1-1-1-2-4: dimV=3 cosets=32 sets=6 vars=192 clauses=43308 -> UNSAT
+n8_d3_K171_V1-1-1-1-1-2-2-4: dimV=3 cosets=32 sets=10 vars=320 clauses=79176 -> UNSAT
+n8_d3_K171_V1-1-1-1-1-2-3-4: dimV=3 cosets=32 sets=11 vars=352 clauses=90808 -> UNSAT
+n8_d3_K171_V1-1-1-1-1-2-4-6: dimV=3 cosets=32 sets=15 vars=480 clauses=131796 -> UNSAT
+n8_d3_K171_V1-1-1-1-1-2-4-7: dimV=3 cosets=32 sets=16 vars=512 clauses=145988 -> UNSAT
+n8_d3_K171_V1-1-1-1-2-2-2-4: dimV=3 cosets=32 sets=12 vars=384 clauses=98856 -> UNSAT
+n8_d3_K171_V1-1-1-1-2-2-3-4: dimV=3 cosets=32 sets=14 vars=448 clauses=122632 -> UNSAT
+n8_d3_K171_V1-1-1-1-2-2-4-4: dimV=3 cosets=32 sets=16 vars=512 clauses=137796 -> UNSAT
+n8_d3_K171_V1-1-1-1-2-2-4-5: dimV=3 cosets=32 sets=18 vars=576 clauses=163620 -> UNSAT
+n8_d3_K171_V1-1-1-1-2-2-4-6: dimV=3 cosets=32 sets=20 vars=640 clauses=187396 -> UNSAT
+n8_d3_K171_V1-1-1-1-2-2-4-7: dimV=3 cosets=32 sets=22 vars=704 clauses=217316 -> UNSAT
+n8_d3_K171_V1-1-1-1-2-3-4-5: dimV=3 cosets=32 sets=20 vars=640 clauses=191492 -> UNSAT
+n8_d3_K171_V1-1-1-1-2-3-4-6: dimV=3 cosets=32 sets=23 vars=736 clauses=230996 -> UNSAT
+n8_d3_K171_V1-1-1-2-2-2-3-4: dimV=3 cosets=32 sets=15 vars=480 clauses=133752 -> UNSAT
+n8_d3_K171_V1-1-1-2-2-2-4-4: dimV=3 cosets=32 sets=18 vars=576 clauses=159012 -> UNSAT
+n8_d3_K171_V1-1-1-2-2-2-4-5: dimV=3 cosets=32 sets=21 vars=672 clauses=198516 -> UNSAT
+n8_d3_K171_V1-1-1-2-2-2-4-7: dimV=3 cosets=32 sets=24 vars=768 clauses=242628 -> UNSAT
+n8_d3_K171_V1-1-1-2-2-3-3-4: dimV=3 cosets=32 sets=16 vars=512 clauses=145896 -> UNSAT
+n8_d3_K171_V1-1-1-2-2-3-4-4: dimV=3 cosets=32 sets=22 vars=704 clauses=210660 -> UNSAT
+n8_d3_K171_V1-1-1-2-2-3-4-5: dimV=3 cosets=32 sets=25 vars=800 clauses=255284 -> UNSAT
+n8_d3_K171_V1-1-1-2-2-3-4-6: dimV=3 cosets=32 sets=26 vars=832 clauses=269476 -> UNSAT
+n8_d3_K171_V1-1-1-2-2-3-4-7: dimV=3 cosets=32 sets=27 vars=864 clauses=285204 -> UNSAT
+n8_d3_K171_V1-1-1-2-2-4-4-6: dimV=3 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-1-2-2-4-4-7: dimV=3 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-1-2-2-4-5-6: dimV=3 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-1-2-3-4-5-6: dimV=3 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-2-2-3-3-4-4: dimV=3 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-2-2-3-3-4-5: dimV=3 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-2-2-3-4-4-5: dimV=3 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-2-2-3-4-4-7: dimV=3 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-2-2-3-4-5-6: dimV=3 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-2-2-4-4-7-7: dimV=3 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-2-2-4-5-6-7: dimV=3 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-2-3-4-5-6-7: dimV=3 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V0-0-0-0-0-0-1-2: dimV=2 cosets=64 sets=6 vars=384 clauses=150036 -> UNSAT
+n8_d3_K171_V0-0-0-0-0-1-1-2: dimV=2 cosets=64 sets=11 vars=704 clauses=302492 -> UNSAT
+n8_d3_K171_V0-0-0-0-0-1-2-3: dimV=2 cosets=64 sets=16 vars=1024 clauses=470308 -> UNSAT
+n8_d3_K171_V0-0-0-0-1-1-1-2: dimV=2 cosets=64 sets=15 vars=960 clauses=438044 -> UNSAT
+n8_d3_K171_V0-0-0-0-1-1-2-2: dimV=2 cosets=64 sets=20 vars=1280 clauses=607908 -> UNSAT
+n8_d3_K171_V0-0-0-0-1-1-2-3: dimV=2 cosets=64 sets=24 vars=1536 clauses=765988 -> UNSAT
+n8_d3_K171_V0-0-0-1-1-1-1-2: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V0-0-0-1-1-1-2-2: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V0-0-0-1-1-1-2-3: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V0-0-0-1-1-2-2-3: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V0-0-1-1-1-1-1-2: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V0-0-1-1-1-1-2-2: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V0-0-1-1-1-1-2-3: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V0-0-1-1-1-2-2-2: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V0-0-1-1-1-2-2-3: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V0-0-1-1-2-2-3-3: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V0-1-1-1-1-1-1-2: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V0-1-1-1-1-1-2-2: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V0-1-1-1-1-1-2-3: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V0-1-1-1-1-2-2-2: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V0-1-1-1-1-2-2-3: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V0-1-1-1-2-2-2-3: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V0-1-1-1-2-2-3-3: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-1-1-1-1-1-2: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-1-1-1-1-2-2: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-1-1-1-1-2-3: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-1-1-1-2-2-2: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-1-1-1-2-2-3: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-1-1-2-2-2-2: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-1-1-2-2-2-3: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-1-1-2-2-3-3: dimV=2 UNKNOWN after 3000000 conflicts
+n8_d3_K171_V1-1-1-2-2-2-3-3: dimV=2 UNKNOWN after 3000000 conflicts
