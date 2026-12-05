@@ -38,7 +38,7 @@ $M(n,d)\ge M(n-1,d)+\lceil d\,M(n-1,d)/(n-1)\rceil$ and tabulate the bounds for 
 part we treat $n=2d+1=2^r-1$: $M(7,3)=112$, attained by the cube minus the Hamming code; the restriction bound
 $2^n\frac{n}{n+1}$ can only be attained by the complement of a perfect code; and the complement of the Hamming code
 attains it for $n=3,7$ but not for $n=15$ (a SAT refutation with a verified DRAT proof), nor do the complements of
-five non-linear Vasil'ev codes.
+non-linear Vasil'ev codes from three inequivalent classes.
 \end{abstract}
 
 % ---------------------------------------------------------------------------------------------------------
@@ -430,8 +430,10 @@ the obstruction much easier to find, not that it changes the answer.
 \paragraph{Non-linear perfect codes.} The hexagon reduction holds for every perfect code, so the same method
 applies to Vasil'ev codes $V_f=\{(u,\,u+v,\,|u|+f(v)) : u\in\F_2^7,\ v\in H_7\}$ with $f:H_7\to\F_2$. For the
 non-linear choices below, $\{0,1\}^{15}\setminus V_f$ has no NC-teacher of order $7$ either (CaDiCaL, DRAT proofs
-verified by \texttt{drat-trim}). Rank and kernel dimension are invariants, so the first three rows are pairwise
-inequivalent; the four random choices share rank $12$ and kernel dimension $7$ and may be equivalent to each other:
+verified by \texttt{drat-trim}). These are five non-linear instances representing three inequivalent classes. The
+codes for seeds $1$, $3$ and $4$ are equivalent: explicit isometries map one onto the other, checked on all $2048$
+codewords. The codes for $f=v_1v_2$ and for seed $2$ are not equivalent to them or to each other (kernel dimension
+and the number of clauses are invariants), consistent with the classification of~\cite{Her82}:
 
 \begin{center}\small
 \begin{tabular}{lrrrr}
@@ -448,7 +450,9 @@ random, seed 4 & 12 & 7 & 28{,}655{,}616 & 416\,s\\
 \end{tabular}
 \end{center}
 
-\noindent There are $5983$ inequivalent perfect codes of length $15$~\cite{OP09}, so a complete search is out of
+\noindent Up to equivalence there are $19$ Vasil'ev codes of length $15$, the Hamming code included~\cite{Her82};
+so $15$ non-linear Vasil'ev classes remain untried. There are $5983$ inequivalent perfect codes of length
+$15$~\cite{OP09}, so a complete search is out of
 reach with this method on one machine; at about ten minutes per code it would take roughly six weeks of CPU time.
 The codes of~\cite{OP09} are in the source of its arXiv version; our encoder reads them, all $5983$ are checked to
 be perfect (they fall into $21$ classes by rank and kernel dimension), and for the Hamming code (number $669$ in
@@ -462,6 +466,8 @@ about $7$\,GB and $7$--$27$ minutes, so only one runs at a time, and all codes o
 weeks; for $M(7,2)$ none of four sample cubes (of $204$) was decided within one hour each.
 
 \begin{thebibliography}{9}
+\bibitem{Her82} F.~Hergert. The equivalence classes of the Vasil'ev codes of length 15. In D.~Jungnickel,
+K.~Vedder (eds.), \emph{Combinatorial Theory}, Lecture Notes in Math.\ 969, Springer, 1982, 176--186.
 \bibitem{KSZ19} D.~Kirkpatrick, H.~U.~Simon, S.~Zilles. Optimal collusion-free teaching. \emph{ALT} 2019,
 PMLR 98:506--528.
 \bibitem{LDP26} Le Duy Phuc. The largest concept class of no-clash teaching dimension~2 on five points has 25
